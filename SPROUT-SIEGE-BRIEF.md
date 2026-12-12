@@ -114,8 +114,8 @@ Three groups since the 15 Nov 2026 critique:
   sprite pilot is expected to test some (the tower canvas in 20 above all).
   Build on them, but do not build anything that only works if they never
   change.
-- **22 to 26: plan decisions** from the critique and the 16 Nov pulse
-  check. Faisal's calls on how the project is organised.
+- **22 to 27: plan decisions** from the critique, the 16 Nov pulse check
+  and the 17 Nov review. Faisal's calls on how the project is organised.
 
 ### Settled (1 to 14)
 
@@ -212,7 +212,7 @@ Three groups since the 15 Nov 2026 critique:
     with a back row, props kept off the trail, plots, the Sprout, the HUD
     and the dock.
 
-### Plan decisions from the 15 and 16 Nov 2026 sessions (22 to 26)
+### Plan decisions from the 15 Nov to 12 Dec 2026 sessions (22 to 27)
 
 22. **Four pillars: Look, Play, Feel, Tech.** Not the eight proposed after
     v34. Each pillar holds one open question and a version must answer one
@@ -243,6 +243,14 @@ Three groups since the 15 Nov 2026 critique:
     palette for every tower, judged on spring ground; season variations
     are a later pass. A design that needs a different power comes back to a
     Code session first.
+27. **The 17 Nov review's proposals are accepted** (12 Dec 2026, all seven,
+    R1 to R7). In short: play and log runs before more art; build the
+    balance simulator now; one version for information and feedback (next
+    wave, bug traits, a visible level up) before towers get all their
+    stages; bugs redrawn alongside the first full tower; the lives spiral
+    softened with the simulator's help; maps 2 to 4 wait until five other
+    people have played map 1; and after the first full tower, decide
+    whether every tower needs 7 looks or 3. The order is in the roadmap.
 
 ---
 
@@ -352,10 +360,11 @@ and the simulator exists. See `docs/review-2026-11-17.md`.
     the Sprout, as intended, but gives a new player no way back. Options:
     a floor on arriving coins, a few lives back between maps, or lives
     reset per map with a score kept. Compare with the simulator first.
+    Accepted as R5; roadmap v42.
 13. **No information to plan with** (17 Nov). Nothing shows what the next
     wave holds or that a bug is armored or cannot be slowed, so tower
-    choice is a guess. Next-wave preview is in the roadmap's unplaced
-    list; the review proposes doing it with bug traits, earlier.
+    choice is a guess. Accepted as R3: next wave and bug traits shown,
+    roadmap v36.
 
 ---
 

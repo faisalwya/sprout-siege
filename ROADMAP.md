@@ -118,38 +118,58 @@ prompts that made them, and which he prefers.
 **Done when:** there is at least one candidate picture for each of the four
 jobs in a Code session.
 
-### C4: v34.3, sprite plumbing [ ] (on hold)
+### Order from 12 Dec 2026
 
-**On hold** (16 Nov) until tower picks have survived the phone in the v35
-tryout: if importing fails, most of this would be wasted. The tryout does
-not need it, because the game already has one base sprite per tower.
+Faisal accepted all seven proposals of the 17 Nov review (R1 to R7, from
+`docs/review-2026-11-17.md`). This is the order now; it replaces the
+"Order now" line above. Numbers from v36 on are provisional.
 
-Tech. Answers: can art live as PNG sheets in `assets/` while the game ships
-as one file inside a size budget?
+| # | Step | Who | Touches the game file |
+|---|---|---|---|
+| 1 | R1: three full runs, logged | Faisal | No |
+| 2 | R2: balance simulator | Claude | No |
+| 3 | Tower session | Faisal | No |
+| 4 | v35: tower tryout | Both | Yes |
+| 5 | v36: information and feedback (R3) | Claude | Yes |
+| 6 | v37: sprite plumbing (was C4) | Claude | Yes |
+| 7 | v38: first tower at all stages, and the bugs (R4); then decide R7 | Both | Yes |
+| 8 | v39: the other three towers at all stages | Both | Yes |
+| 9 | v40: map 1 slice finished, then the story note | Both | Yes |
+| 10 | Five people play map 1 (R6) | Faisal | No |
+| 11 | v41: save and install | Claude | Yes |
+| 12 | v42: armor and balance, with the lives spiral (R5) | Both | Yes |
+| 13 | v43: maps 2 to 4 | Both | Yes |
 
-1. **Art chosen per stage:** L1, L2, L3, A4, A5, B4, B5 (today levels 1 to
-   3 share one sprite and each fork has one).
-2. **Sheet loader:** rows are stages, columns are frames.
-3. **Frame timer** for idle and attack frames.
-4. **Embed script:** inlines the PNG sheets in `assets/` into `index.html`
-   as data URIs. The version routine in `CLAUDE.md` gains the step; the
-   smoke test reports the file size against a budget (suggested: under
-   500 KB).
-5. **Proof:** tinted copies of today's sprites run through the whole path,
-   so each stage is visibly a different sheet cell. No new art.
+Steps 1 to 3 can happen in any order and at the same time: none touches
+`index.html`.
 
-**Do not assume the tower canvas stays 36x48.** Canvas size and feet anchor
-come from the sheet's data, per family or per stage.
+### R1: Three full runs (Faisal) [ ]
 
-**Done when:** `npm test` all PASS; a screenshot shows all 7 stages of one
-family drawing from a sheet; `index.html` makes no external request and
-its size is reported.
+Play. Not a version. Play three whole runs on the phone, from the title to
+a win or a loss, and add a row per run to `docs/playtest-notes.md` (or say
+"log a run" to Claude). Best before the tower session, so what you learn
+can shape what you ask for.
+
+**Done when:** three rows in the playtest notes.
+
+### R2: Balance simulator [ ]
+
+Play. Answers part of "is it challenging but fair?" with numbers instead of
+guesses. `tools/sim.js` plays the campaign headless many times with a few
+kinds of simulated player and reports how far each gets, lives lost per
+wave and gold left per map. It can also try a change without editing the
+game ("what if starting gold were 170?"), so later balance decisions are
+compared on numbers first. No game file touched. Was step 2 of the old
+armor and balance version.
+
+**Done when:** `npm run sim` prints a readable report; it has run on the
+current game; the first numbers are written in the brief.
 
 ---
 
-## After C4, in order
+## After that, in order
 
-Numbers are provisional and each is written up in full when it is next.
+Each is written up in full when it is next.
 
 ### v35: Tower tryout [ ]
 
@@ -170,26 +190,78 @@ the v34 route: keep the picture as reference and redraw it in code.
 **Done when:** four level 1 towers Faisal is happy with are in a preview he
 has played.
 
-### v35.x: Full stages for the picks [ ]
+### v36: Information and feedback (R3) [ ]
 
-Look. After C4. For each picked tower, the 7 stages (L1, L2, L3, A4, A5,
-B4, B5) following `docs/sprite-framework.md` sections 3 and 5, one tower at
-a time, each played on the phone before the next. Settle at the start:
-whether forks get a taller canvas than 36x48, and which stages get idle
-motion.
+Play and Feel. Answers: can you plan a wave, and do your actions feel like
+they land? Small changes that change a run more than any sprite.
 
-### v36: Map 1 as a vertical slice [ ]
+1. **Next wave** shown beside GO: the bugs it holds and how many.
+2. **Bug traits** shown where you meet them: armored, cannot be slowed,
+   boss. A word on the plaque or a small mark on the bug.
+3. **A visible moment on level up** and on the fork: a burst, a pop in
+   size, a sound that rises with the level.
+4. **Clearer hits and deaths:** a flash and a small burst that read at
+   phone size.
 
-Play and Look. Map 1 finished to 1.0 quality: all four towers at all 7
-stages (done in v35.x), the five bugs with walk cycles, the Sprout final. Expected to
-be a run of numbered versions (v36, v36.1 and so on), one in flight at a
-time. Answers: is one finished map fun to replay?
+**Done when:** `npm test` all PASS; Faisal plays a run and the playtest
+notes say whether planning got easier.
+
+### v37: Sprite plumbing (was C4) [ ]
+
+Tech. Answers: can art live as PNG sheets in `assets/` while the game ships
+as one file inside a size budget? Waits for v35: if importing fails, most of
+this would be wasted.
+
+1. **Art chosen per stage:** L1, L2, L3, A4, A5, B4, B5 (today levels 1 to
+   3 share one sprite and each fork has one).
+2. **Sheet loader:** rows are stages, columns are frames.
+3. **Frame timer** for idle and attack frames.
+4. **Embed script:** inlines the PNG sheets in `assets/` into `index.html`
+   as data URIs. The version routine in `CLAUDE.md` gains the step; the
+   smoke test reports the file size against a budget (suggested: under
+   500 KB).
+5. **Proof:** tinted copies of today's sprites run through the whole path,
+   so each stage is visibly a different sheet cell. No new art.
+
+**Do not assume the tower canvas stays 36x48.** Canvas size and feet anchor
+come from the sheet's data, per family or per stage.
+
+**Done when:** `npm test` all PASS; a screenshot shows all 7 stages of one
+family drawing from a sheet; `index.html` makes no external request and
+its size is reported.
+
+### v38: First tower at all stages, and the bugs (R4) [ ]
+
+Look. The first picked tower drawn at every stage, following
+`docs/sprite-framework.md` sections 3 and 5, played on the phone. The five
+bugs redrawn at 2x in the same pass, with walk cycles and readable on the
+grass (grub contrast is weak today): you watch bugs for most of a run.
+Settle at the start: whether forks get a taller canvas than 36x48, and
+which stages get idle motion.
+
+**Then decide R7:** does every tower need 7 looks, or 3 (base and the two
+forks) with a small added detail per level? Decide from how the first tower
+felt to make and to play.
+
+### v39: The other three towers at all stages [ ]
+
+Look. One tower at a time, each played on the phone before the next, at
+whatever number of looks R7 settled.
+
+### v40: Map 1 as a vertical slice [ ]
+
+Play and Look. Map 1 finished to 1.0 quality: all four towers, the bugs,
+the Sprout final. Can be a run of numbered versions (v40, v40.1 and so on),
+one in flight at a time. Answers: is one finished map fun to replay?
 
 **Then the story note:** half a page, written after the slice is played.
 What the Sprout is, why the bugs want it, what a year in the garden means.
 Not a version.
 
-### v37: Save and install [ ]
+**Then R6:** five people other than Faisal play map 1 from a link, each
+with a row in `docs/playtest-notes.md`. Maps 2 to 4 wait for this.
+
+### v41: Save and install [ ]
 
 Tech.
 
@@ -201,7 +273,7 @@ Tech.
 3. **Add to Home Screen hint** for iPhone Safari users who are not
    installed yet.
 
-### v38: Armor and balance [ ]
+### v42: Armor and balance, with the lives spiral (R5) [ ]
 
 Play.
 
@@ -210,40 +282,42 @@ Play.
    (armor 4), level 1 Sprinkler 44%. Proposal: armor becomes a percentage
    reduction (for example armor 4 = 30%). Show Faisal the before and after
    damage table before choosing.
-2. **Balance simulator:** `tools/sim.js` plays every wave headless with a
-   greedy placement under a fixed gold budget and reports lives lost per
-   wave and gold left per map. Run it 20 times per map.
+2. **The lives spiral** (brief open item 12): a rough first map leaves the
+   player weaker and poorer on the next. Compare in the simulator: a floor
+   on arriving coins, a few lives back between maps, or lives reset per
+   map with a score kept. Faisal picks by numbers, then by feel.
 3. **Tune** with the cheapest levers first (enemy HP multiplier `m`,
-   starting gold), then Deadeye range.
+   starting gold), then Deadeye range, checking each change in the
+   simulator before the phone.
 4. Faisal plays each map twice on the phone and says how it felt.
 
 **Target:** a competent run finishes the last map with 8 to 15 lives left
 (4 to 8 pods), challenging but fair.
 
-### v39: Maps 2 to 4 [ ]
+### v43: Maps 2 to 4 [ ]
 
-Play and Look. Summer and autumn brought up to the slice's standard, and
-winter built (a palette exists, `WINTER_PAL`, but no map). Layouts picked
-by Faisal from rendered mocks. Re-run the balance simulator after.
+Play and Look. After R6. Summer and autumn brought up to the slice's
+standard, and winter built (a palette exists, `WINTER_PAL`, but no map).
+Layouts picked by Faisal from rendered mocks. Re-run the simulator after.
 
 Then 1.0.
 
 ---
 
-## Proposed by the 17 Nov review, not decided
+## The 17 Nov review proposals: accepted (12 Dec 2026)
 
-From `docs/review-2026-11-17.md`. None of these is scheduled until Faisal
-says yes; a yes moves it into the order above.
+All seven, as written in `docs/review-2026-11-17.md`. Where each landed in
+the order above:
 
-| # | Proposal | Pillar | Touches the game file |
-|---|---|---|---|
-| R1 | Faisal plays three full runs now and logs them in `docs/playtest-notes.md`, before the tower session | Play | No |
-| R2 | Build the balance simulator (`tools/sim.js`) now, while the tower session runs, instead of at v38 | Play | No |
-| R3 | After the tower tryout, one version for information and feedback: next wave shown beside GO, bug traits shown, a visible burst on level up, clearer hits and deaths | Play, Feel | Yes |
-| R4 | Bugs redrawn before, or alongside, the first tower's full 7 stages | Look | Yes |
-| R5 | Soften the lives spiral between maps (a coin floor, lives back, or lives reset per map), chosen with the simulator | Play | Yes |
-| R6 | Maps 2 to 4 wait until five people other than Faisal have finished the map 1 slice | Play | No |
-| R7 | Decide after the first full tower whether every tower needs 7 looks, or 3 with small level details | Look | No |
+| # | Proposal | Lands in |
+|---|---|---|
+| R1 | Faisal plays three full runs and logs them | Step 1 |
+| R2 | Build the balance simulator now | Step 2 |
+| R3 | One version for information and feedback after the tryout | v36 |
+| R4 | Bugs redrawn alongside the first tower's full stages | v38 |
+| R5 | Soften the lives spiral, chosen with the simulator | v42 |
+| R6 | Maps 2 to 4 wait for five outside players of map 1 | After v40 |
+| R7 | Decide 7 looks or 3 per tower after the first full tower | End of v38 |
 
 ## Not placed in the order yet
 
@@ -255,7 +329,6 @@ until Faisal slots it in.
 | UI kit at 2x: plates, buttons, price chips, icons, a 2x pixel font | Look | v38 |
 | Tap areas at least 44 points, padded hit boxes (brief open item 8) | Feel | v38 |
 | Bug outlines: re-test `BUG_OUTLINE` in play and settle | Look | v38 |
-| Next-wave preview beside the GO button | Feel | v40 |
 | Environment kit per season: trees, props, flowers | Look | art track 4 |
 | Effects: shots, hits, placement mark (brief open item 6) | Look | art track 5 |
 | Sound effects and music | Feel | parked |
