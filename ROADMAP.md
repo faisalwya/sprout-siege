@@ -84,8 +84,7 @@ C0 to C4 were set by Faisal on 15 Nov; the order changed on 16 Nov (C4 on
 hold, the tower session added). One at a time. The numbers for C3 and C4
 (v34.2, v34.3) are Claude's suggestion; C1's is Faisal's.
 
-**Order now:** the tower session (Faisal); then the tower tryout (v35);
-then C4 and the full stages for the picks that survive.
+**Order now:** see "Order from 12 Dec 2026" further down.
 
 **Done:** C0 (docs, 15 Nov), C1 (v34.1, stale copy), C2 (sprite tools,
 `tools/sprite/`) and C3 (v34.2, placement snap and next-level numbers).
