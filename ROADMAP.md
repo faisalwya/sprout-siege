@@ -152,7 +152,7 @@ can shape what you ask for.
 
 **Done when:** three rows in the playtest notes.
 
-### R2: Balance simulator [ ]
+### R2: Balance simulator [x]
 
 Play. Answers part of "is it challenging but fair?" with numbers instead of
 guesses. `tools/sim.js` plays the campaign headless many times with a few
@@ -164,6 +164,12 @@ armor and balance version.
 
 **Done when:** `npm run sim` prints a readable report; it has run on the
 current game; the first numbers are written in the brief.
+
+**Shipped** (12 Dec 2026): `tools/sim.js`, four simulated players, what-if
+changes with `--try`, and `--fresh` to judge each map on its own. First
+numbers are in the brief, section 5. Headlines: sensible play is roughly on
+target; the map 1 boss gets through in every run; coins pile up on maps 2
+and 3; the proposed armor change makes the game harder, not easier.
 
 ---
 

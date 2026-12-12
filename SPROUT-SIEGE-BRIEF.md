@@ -309,13 +309,41 @@ tuned to be, map 3 most of all.** Cheapest levers when it needs fixing: enemy
 HP on maps 2 and 3, or starting gold. Not yet re-tuned, deliberately, so it
 can be felt in play first.
 
-**Caution, 17 Nov 2026:** "easier" was inferred from trail coverage, not
-from play, and a first measurement does not back it. A script playing five
-simple spending strategies never reached map 3: the best kept 9 of 20 lives
-on map 1 and lost on map 2, and every strategy lost 3 lives on the first
-wave. The script is a crude player, so the truth for a person is unknown.
-Treat difficulty as unmeasured until `docs/playtest-notes.md` has real runs
-and the simulator exists. See `docs/review-2026-11-17.md`.
+**Measured, 12 Dec 2026** (`tools/sim.js`, 20 runs per simulated player,
+v34.1 rules). This replaces a 17 Nov caution that was too gloomy: that
+quick script only bought between waves, and buying during waves as well,
+as a person can, changes the picture a lot.
+
+| Simulated player | Won the campaign | Lives left at the end (median, wins) |
+|---|---|---|
+| Greedy: buys the best value for money | 18 of 20 | 15 |
+| Variety: prefers kinds it does not own | 18 of 20 | 13.5 |
+| Upgrader: three towers, then only upgrades | 10 of 20 | 10.5 |
+| Builder: only new towers, never upgrades | 0 of 20 | lost on map 3 |
+
+What it says:
+
+1. **A sensible mix of building and upgrading is roughly on target** (8 to
+   15 lives left): 16 of 20 greedy runs land there. So the game is neither
+   too easy nor too hard for a plain player. A thoughtful person should do
+   better than these players, so it may be on the easy side for Faisal.
+2. **Both extremes fail,** which is healthy: never upgrading loses on map
+   3, and three towers alone cannot cover the fast waves of maps 2 and 3.
+3. **The map 1 boss gets through in every run** (80 of 80, all four
+   players), costing 5 lives, still with 15% weaker bugs or 50 more
+   starting coins. The first boss is effectively a fixed loss of 5 lives.
+   Worth deciding whether that is the intent.
+4. **Coins pile up on maps 2 and 3** (about 200 unspent at the end of each
+   for the better players): late decisions stop mattering.
+5. **Turning armor into a percentage** (the v42 proposal, armor 4 = 30%)
+   makes the game harder for these players (14 to 16 wins of 20 instead of
+   18), because big hits lose more to a share than to a flat 4. Show this
+   with the damage table when v42 comes.
+6. The Gnome Post is what these players buy most, by a wide margin, and the
+   Beehive least. Their idea of value is crude, so treat this as a thing to
+   watch in real runs, not a finding.
+
+How a person actually fares is still for `docs/playtest-notes.md`.
 
 ### Open items
 1. **Balance re-tune** after the placement model settles. This is the live one.
@@ -465,7 +493,7 @@ before shipping any version.**
 |---|---|---|
 | `tools/smoke.js` | Drives the real game in Chromium at 852x393 DSF 3: real pointer taps on the canvas for every screen button (title, map cleared, won, lost) and the dock, checks no DOM shows in landscape (v33), builds and forks all four families, sells, plays all 15 waves to the win screen, checks every info plaque fits its band and the band is clear of the trail (v31), fails on any page error, screenshots each stage to `tools/out/`. Run with `npm test`. | Live since setup (25 Oct) |
 | `tools/sprite/` | Sprite pass tools, no game file involved: `clean.js` turns an image-model picture into a sprite on the grid and palette, `sheet.js` makes the contact sheet (four season grounds at phone size, enlarged, silhouettes), `palette.js` extracts the master palette and reference towers from the frozen v34 file, `test.js` proves them on wrecked copies of the v34 towers. Run the test with `npm run sprite:test`. See `tools/sprite/README.md`. | Live since 16 Nov |
-| `tools/sim.js` | Balance simulator: fixed gold budget, greedy placement, lives lost per wave. | Planned, roadmap "Armor and balance" |
+| `tools/sim.js` | Balance simulator: plays the real game headless with four kinds of simple player (greedy, builder, upgrader, variety), 20 runs each by default, under the game's own economy, and reports wins, lives per map and per wave, towers and coins left. `--try "NAME=VALUE"` plays a changed game side by side (any top-level constant, plus `START_GOLD`, `HP` and `ARMOR_PCT`); `--fresh` gives every map full lives. Run with `npm run sim`. About a second per campaign. | Live since 12 Dec |
 | geometry and coverage checks | The old `geom.js` and `cover.js` (plot clearance, greedy coverage solver). | Lost with the chat sessions; rebuild inside `sim.js` if needed |
 
 The old `shim.js`, `run.js` and `shot28.js` were lost with the chat sessions

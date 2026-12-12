@@ -7,7 +7,8 @@
     "sprite:test": "node tools/sprite/test.js",
     "sprite:clean": "node tools/sprite/clean.js",
     "sprite:sheet": "node tools/sprite/sheet.js",
-    "sprite:palette": "node tools/sprite/palette.js"
+    "sprite:palette": "node tools/sprite/palette.js",
+    "sim": "node tools/sim.js"
   },
   "devDependencies": {
     "playwright": "1.63.0"
